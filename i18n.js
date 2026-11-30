@@ -1,7 +1,6 @@
 // The Obelisk extension's texts (Stellar reads this without running it: plain texts only).
 export default {
   nl: {
-    description: 'Je Obelisk-websites in Stellar: bezoekers, inzendingen, mails, abonnees, pagina\'s, media en onderhoud.',
     commandOpen: 'Obelisk: openen',
     settingServer: 'Server',
     settingServerHint: 'Het adres van Obelisk.',
@@ -108,7 +107,6 @@ export default {
     run: { running: 'Bezig', success: 'Geslaagd', error: 'Fout', timeout: 'Te lang' },
   },
   en: {
-    description: 'Your Obelisk websites in Stellar: visitors, submissions, mail, subscribers, pages, media and upkeep.',
     commandOpen: 'Obelisk: open',
     settingServer: 'Server',
     settingServerHint: 'The address of Obelisk.',
