@@ -2,7 +2,7 @@
   "name": "obelisk",
   "publisher": "ster-software",
   "displayName": "Obelisk",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "Je Obelisk-websites in Stellar: bezoekers, inzendingen, mails, abonnees, pagina's, media en onderhoud.",
   "repository": "Ster-Software/stellar-obelisk",
   "icon": "icon.png",
@@ -23,8 +23,7 @@
   "panels": [
     {
       "id": "obelisk",
-      "title": "Obelisk",
-      "icon": "Globe"
+      "title": "Obelisk"
     }
   ],
   "commands": [
