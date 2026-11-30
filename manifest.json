@@ -1,0 +1,63 @@
+{
+  "name": "obelisk",
+  "publisher": "ster-software",
+  "displayName": "Obelisk",
+  "version": "0.2.0",
+  "description": "%description%",
+  "repository": "Ster-Software/stellar-obelisk",
+  "icon": "Globe",
+  "main": "main.mjs",
+  "engines": {
+    "stellar": ">=2.0.0"
+  },
+  "activation": [
+    "onStartup"
+  ],
+  "permissions": [
+    "network"
+  ],
+  "activityBar": {
+    "title": "Obelisk",
+    "command": "obelisk.open"
+  },
+  "panels": [
+    {
+      "id": "obelisk",
+      "title": "Obelisk",
+      "icon": "Globe"
+    }
+  ],
+  "commands": [
+    {
+      "id": "obelisk.open",
+      "title": "%commandOpen%",
+      "icon": "Globe"
+    }
+  ],
+  "settings": [
+    {
+      "key": "obelisk.server",
+      "type": "text",
+      "label": "%settingServer%",
+      "description": "%settingServerHint%",
+      "default": "https://obelisk.stersoftware.com"
+    }
+  ],
+  "automations": {
+    "triggers": [
+      {
+        "id": "submission",
+        "label": "Nieuwe inzending op een Obelisk-website",
+        "when": "er een nieuwe inzending binnenkomt op Obelisk",
+        "icon": "Globe",
+        "fields": {
+          "website": "het domein van de website",
+          "form": "de naam van het formulier",
+          "email": "het e-mailadres van de inzender (kan leeg zijn)",
+          "id": "het nummer van de inzending",
+          "date": "wanneer hij binnenkwam"
+        }
+      }
+    ]
+  }
+}
