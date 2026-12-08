@@ -2,13 +2,13 @@
   "name": "obelisk",
   "publisher": "ster-software",
   "displayName": "Obelisk",
-  "version": "0.2.3",
+  "version": "0.3.0",
   "description": "Je Obelisk-websites in Stellar: bezoekers, inzendingen, mails, abonnees, pagina's, media en onderhoud.",
   "repository": "Ster-Software/stellar-obelisk",
   "icon": "icon.png",
   "main": "main.mjs",
   "engines": {
-    "stellar": ">=2.0.0"
+    "stellar": ">=2.0.4"
   },
   "activation": [
     "onStartup"
@@ -16,10 +16,6 @@
   "permissions": [
     "network"
   ],
-  "activityBar": {
-    "title": "Obelisk",
-    "command": "obelisk.open"
-  },
   "panels": [
     {
       "id": "obelisk",
@@ -29,8 +25,7 @@
   "commands": [
     {
       "id": "obelisk.open",
-      "title": "%commandOpen%",
-      "icon": "Globe"
+      "title": "%commandOpen%"
     }
   ],
   "settings": [
@@ -40,6 +35,13 @@
       "label": "%settingServer%",
       "description": "%settingServerHint%",
       "default": "https://obelisk.stersoftware.com"
+    }
+  ],
+  "mcpServers": [
+    {
+      "name": "obelisk",
+      "url": "https://mcp.obelisk.nl",
+      "title": "Obelisk"
     }
   ],
   "automations": {

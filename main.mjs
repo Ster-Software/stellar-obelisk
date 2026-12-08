@@ -1,13 +1,13 @@
 // The Obelisk extension's main code: logging in (a token for this device, kept in the extension's storage), and what
 // the Obelisk panel asks of Obelisk's admin API (lib/resources.mjs says what is allowed). For the chosen website it
-// checks for new submissions: a dot on the icon, a notice, and the automation trigger "Nieuwe inzending".
+// checks for new submissions: a notice, and the automation trigger "Nieuwe inzending".
 import { execFile } from 'node:child_process';
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
-import { activityBar, automations, browser, chats, commands, notify, panels, settings, storage } from 'stellar/extension';
+import { automations, browser, chats, commands, notify, panels, settings, storage } from 'stellar/extension';
 import { ApiError, download, login, loginMfa, request } from './lib/api.mjs';
-import { newerThan, toNotify } from './lib/fresh.mjs';
+import { toNotify } from './lib/fresh.mjs';
 import {
   actionRequest, exportRequest, itemPath, listRequest, safeFileName, submissionPrompt,
 } from './lib/resources.mjs';
@@ -63,10 +63,8 @@ async function finishLogin(base, result) {
   return { user: result.user };
 }
 
-/** The dot on the icon, and a notice plus the automation for each submission that came in since the last check. */
+/** A notice plus the automation for each submission that came in since the last check. */
 async function updateFresh(host, recent) {
-  const seen = (await storage.get(`seen:${host}`)) || 0;
-  await activityBar.update({ state: { fresh: newerThan(recent, seen).length } }, { window: 'all' });
   const { fresh, remember } = toNotify(recent, await storage.get(`notified:${host}`));
   await storage.set(`notified:${host}`, remember);
   for (const s of fresh.slice().reverse()) {
@@ -129,7 +127,6 @@ const handlers = {
   logout: async () => {
     await api('/auth/logout/', { method: 'POST', body: {} }).catch(() => {});
     await storage.delete('session');
-    await activityBar.update({ state: { fresh: 0 } }, { window: 'all' });
     return true;
   },
   websites: answer(() => api('/my-websites/')),
@@ -145,12 +142,6 @@ const handlers = {
   }),
   export: answer(exportFile),
   chatAbout: answer(chatAbout),
-  markSeen: async ({ host, id }) => {
-    if (!host || !Number.isInteger(id)) return false;
-    if (id > ((await storage.get(`seen:${host}`)) || 0)) await storage.set(`seen:${host}`, id);
-    await activityBar.update({ state: { fresh: 0 } }, { window: 'all' });
-    return true;
-  },
   openUrl: answer(async ({ url }) => {
     if (!/^https?:\/\//i.test(url || '')) throw new ApiError('failed', 'Geen geldig adres.');
     await browser.navigate(url, { newTab: true });

@@ -10,7 +10,7 @@ Voor handmatige installatie: pak het bronarchief van een release uit in `~/.stel
 
 ## Gebruik
 
-Klik op het Obelisk-icoon in de activiteitenbalk en log in met je Obelisk-account (met tweestapsverificatie als die aanstaat). Kies bovenin een website door in het websiteveld te typen.
+Open het paneel (⌘P → **Obelisk: openen**) en log in met je Obelisk-account (met tweestapsverificatie als die aanstaat). Kies bovenin een website door in het websiteveld te typen.
 
 - **Website:** dashboard, inzendingen (zoeken, per formulier, exporteren), verstuurde mails (de mislukte apart) en abonnees.
 - **Inhoud:** pagina's (een concept publiceren of weggooien), media en redirects.

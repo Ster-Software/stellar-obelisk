@@ -94,10 +94,6 @@ function Site({ host, sites, setSite, onLogout }) {
   const [round, setRound] = useState(0);
   const dashboard = useAnswer('dashboard', { host }, [host, round]);
 
-  // Seeing the site's newest submission (the dashboard has it) takes the dot off the icon.
-  const newest = dashboard.data?.recent_submissions?.[0]?.id;
-  useEffect(() => { if (newest) call('markSeen', { host, id: newest }); }, [call, host, newest]);
-
   const openUrl = (url) => call('openUrl', { url });
   const { shown } = history.place;
   const view = VIEWS.find((v) => v.id === history.place.view) || VIEWS[0];
@@ -169,7 +165,7 @@ function Websites({ onLogout }) {
 
   useEffect(() => { if (host && host !== site) setSite(host); }, [host, site, setSite]);
 
-  if (websites.error && !websites.data) return <Problem error={websites.error} onRetry={websites.reload} />;
+  if (websites.error && !websites.data) return <div className="p-3"><Problem error={websites.error} onRetry={websites.reload} /></div>;
   if (!websites.data) return null;
   if (!sites.length) return <Empty>{t('noWebsites')}</Empty>;
   return <Site key={host} host={host} sites={sites} setSite={setSite} onLogout={onLogout} />;
@@ -186,7 +182,7 @@ export default function ObeliskPanel() {
   }, [call, extension]);
 
   if (session === undefined) return null;
-  if (!session) return <Login onDone={setSession} />;
+  if (!session) return <div className="p-3"><Login onDone={setSession} /></div>;
   const logout = async () => {
     await call('logout');
     setSession(null);
